@@ -1,7 +1,7 @@
 import telebot, os, yt_dlp
 from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 
-TOKEN = "9103975650:AAHAsIngUE_wffjIqlmO-K6Y4Xt7uoSl1EQ"
+TOKEN = "9103975650:AAFKTNlPXZdGMaefB-1H26nPuiC9XTKTB7U"
 bot = telebot.TeleBot(TOKEN)
 data = {}
 

@@ -18,7 +18,7 @@ def help_btn(call):
 
 def tampilkan_info(message, url):
     try:
-        with yt_dlp.YoutubeDL({'quiet': True, 'noplaylist': True}) as ydl:
+        with yt_dlp.YoutubeDL({'quiet': True, 'skip_download': True, 'noplaylist': True, 'extractor_args': {'youtube': {'player_client': ['android', 'web']}}, 'user_agent': 'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36'}) as ydl:
             info = ydl.extract_info(url, download=False)
             judul = info.get('title', 'Tanpa Judul')[:60]
             durasi = info.get('duration', 0)
@@ -62,10 +62,10 @@ def proses(call):
         bot.send_message(chat_id, "⏳ Lagi proses... sabar ya...")
     try:
         if call.data == "video":
-            opts = {'format': 'best[ext=mp4]/best', 'outtmpl': 'hasil.%(ext)s', 'quiet': True, 'noplaylist': True, 'retries': 10, 'fragment_retries': 10, 'socket_timeout': 60, 'remux_video': 'mp4', 'recode_video': 'mp4'}
+            opts = {'format': 'best[ext=mp4]/best', 'outtmpl': '%(title)s.%(ext)s', 'noplaylist': True, 'quiet': True, 'merge_output_format': 'mp4', 'extractor_args': {'youtube': {'player_client': ['android', 'web']}}, 'user_agent': 'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36'}
             prefix = "hasil."
         else:
-            opts = {'format': 'bestaudio/best', 'outtmpl': 'lagu.%(ext)s', 'quiet': True, 'noplaylist': True, 'retries': 10, 'fragment_retries': 10, 'socket_timeout': 60, 'postprocessors': [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '192'}]}
+            opts = {'format': 'bestaudio/best', 'outtmpl': '%(title)s.%(ext)s', 'noplaylist': True, 'quiet': True, 'postprocessors': [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '192'}], 'extractor_args': {'youtube': {'player_client': ['android', 'web']}}, 'user_agent': 'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36'}
             prefix = "lagu."
         with yt_dlp.YoutubeDL(opts) as ydl:
             info = ydl.extract_info(url, download=True)
